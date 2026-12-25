@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUKAAN SMART AI - मालिक का कंट्रोल पैनल</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --header-bg: #0f2035;
+            --header-bg-2: #162e4a;
+            --emerald: #0f6e4e;
+            --emerald-bright: #16a34a;
+            --emerald-soft: #e6f6ef;
+            --bg-page: #f4f6f8;
+            --card-bg: #ffffff;
+            --card-tile: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --warning: #d97706;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            background: var(--bg-page);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        @media (min-width: 600px) {
+            body { padding: 18px 0; }
+            .app-shell {
+                border-radius: 24px;
+                overflow: hidden;
+                min-height: calc(100vh - 36px);
+            }
+        }
+
+        .hidden { display: none !important; }
+
+        /* --- LOGIN SCREEN --- */
+        .login-wrap {
+            padding: 36px 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(180deg, #0f2035 0%, #0f2035 34%, #f4f6f8 34%, #f4f6f8 100%);
+        }
+
+        .login-brand {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .login-brand .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: var(--emerald);
+            font-size: 28px;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 20px rgba(15, 110, 78, 0.35);
+        }
+
+        .login-brand h1 {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: 0.4px;
+        }
+
+        .login-brand p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .login-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 26px 22px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        input[type="text"], input[type="password"], input[type="number"], select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 14px;
+            background: #fff;
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(15, 110, 78, 0.14);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--emerald); color: #fff; width: 100%; }
+        .btn-dark { background: var(--header-bg); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-warning { background: #f59e0b; color: #111827; }
+        .btn-soft { background: #f1f5f9; color: var(--text-dark); border: 1px solid var(--border); }
+
+        .demo-hint {
+            margin-top: 16px;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* --- TOP DARK HEADER (DUKAAN SMART AI STYLE) --- */
+        .hero-header {
+            background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-2) 100%);
+            color: #fff;
+            padding: 22px 20px 26px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+
+        .hero-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 1px;
+        }
+
+        .status-pill {
+            background: rgba(22, 163, 74, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .hero-greeting {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 6px 0 4px;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .logout-link {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .content {
+            padding: 18px 16px;
+        }
+
+        /* 4 KPI SUMMARY CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .kpi-card {
+            background: var(--card-tile);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 15px 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-icon {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .kpi-number {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* SECTION TITLE */
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* 2x2 HUB TILES */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .menu-tile {
+            background: var(--card-tile);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-tile:hover {
+            border-color: var(--emerald);
+            transform: translateY(-1px);
+        }
+
+        .menu-tile.active-tile {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(15, 110, 78, 0.25);
+        }
+
+        .menu-tile .tile-icon { font-size: 24px; }
+        .menu-tile .tile-title { font-size: 16px; font-weight: 700; }
+        .menu-tile .tile-sub { font-size: 11px; color: var(--text-muted); }
+        .menu-tile.active-tile .tile-sub { color: #d1fae5; }
+
+        .setup-banner {
+            background: var(--emerald-soft);
+            border: 1.5px solid #a7f3d0;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .setup-banner b { color: #065f46; font-size: 14px; display: block; }
+        .setup-banner span { color: #047857; font-size: 12px; }
+
+        /* --- SUB-VIEW / MODAL HEADER --- */
+        .sub-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            background: var(--header-bg);
+            color: #fff;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .panel-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* STAFF LIST ITEMS */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 8px;
+        }
+        .list-item:last-child { border-bottom: none; }
+
+        .tag-active {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .tag-blocked {
+            background: var(--danger-soft);
+            color: var(--danger);
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* CHECKBOX TOGGLES FOR COLUMNS */
+        .col-toggle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .col-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .col-check input { width: 17px; height: 17px; margin: 0; accent-color: var(--emerald); }
+
+        .placeholder-box {
+            text-align: center;
+            padding: 28px 16px;
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 14px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="loginView" class="login-wrap">
+        <div class="login-brand">
+            <div class="logo-badge">🏪</div>
+            <h1>DUKAAN SMART AI</h1>
+            <p>स्मार्ट खाता, स्टॉक, बिलिंग और वॉइस असिस्टेंट</p>
+        </div>
+
+        <div class="login-card">
+            <h2 style="margin: 0 0 18px; font-size: 19px;">लॉगिन करें</h2>
+            <label>यूज़र आईडी (User ID)</label>
+            <input type="text" id="loginId" placeholder="जैसे: boss या staff1">
+
+            <label>पिन (PIN)</label>
+            <input type="password" id="loginPin" placeholder="••••">
+
+            <button class="btn btn-primary" onclick="doLogin()">डैशबोर्ड खोलें →</button>
+            <div id="loginErr" style="color: var(--danger); font-size: 13px; font-weight: 600; text-align: center; margin-top: 10px;"></div>
+
+            <div class="demo-hint">
+                <b>डेमो लॉगिन:</b><br>
+                • बॉस (Owner): ID <code>boss</code> | PIN <code>1234</code><br>
+                • स्टाफ: ID <code>staff1</code> | PIN <code>1111</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. BLOCKED SCREEN -->
+    <div id="blockedView" class="login-wrap hidden" style="justify-content: center; text-align: center;">
+        <div class="login-card">
+            <div style="font-size: 46px; margin-bottom: 10px;">🚫</div>
+            <h2 style="color: var(--danger); margin-top: 0;">आपकी ID ब्लॉक है</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">बॉस द्वारा आपका एक्सेस बंद कर दिया गया है। कृपया मालिक से संपर्क करें।</p>
+            <button class="btn btn-dark" style="width: 100%;" onclick="doLogout()">लॉगिन स्क्रीन पर जाएं</button>
+        </div>
+    </div>
+
+    <!-- 3. MAIN HUB DASHBOARD -->
+    <div id="hubView" class="hidden">
+        <div class="hero-header">
+            <div class="hero-top-row">
+                <div>
+                    <div class="brand-title">DUKAAN SMART AI</div>
+                    <div class="brand-sub" id="hubShopSubtitle">मालिक का कंट्रोल पैनल</div>
+                </div>
+                <span class="status-pill">प्रो वर्ज़न</span>
+            </div>
+            <div class="hero-greeting" id="hubGreeting">नमस्ते, मालिक जी 👋</div>
+            <div class="hero-meta">
+                <span>आपकी दुकान का आज का हिसाब</span>
+                <button class="logout-link" onclick="doLogout()">लॉगआउट</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- 4 KPI CARDS -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-icon">🛍️</span>
+                    <div class="kpi-number" id="kpiOrders">12</div>
+                    <div class="kpi-label">आज के ऑर्डर / एंट्री</div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-icon">🕒</span>
+                    <div class="kpi-number" id="kpiPending">3</div>
+                    <div class="kpi-label">बिल बाकी (Pending)</div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-icon">👥</span>
+                    <div class="kpi-number" id="kpiStaff">1</div>
+                    <div class="kpi-label">कर्मचारी (Staff)</div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-icon">📦</span>
+                    <div class="kpi-number" id="kpiProducts">245</div>
+                    <div class="kpi-label">प्रोडक्ट / स्टॉक</div>
+                </div>
+            </div>
+
+            <!-- MUKHYA MENU (2x2 TILES) -->
+            <h3 class="section-heading">मुख्य मेन्यू</h3>
+            <div class="menu-grid">
+                <button class="menu-tile active-tile" onclick="openSection('accountView')">
+                    <span class="tile-icon">📒</span>
+                    <span class="tile-title">खाता / अकाउंट</span>
+                    <span class="tile-sub">पार्टी हिस्ट्री, जमा, उधार</span>
+                </button>
+                <button class="menu-tile" onclick="openSection('stockView')">
+                    <span class="tile-icon">📦</span>
+                    <span class="tile-title">स्टॉक</span>
+                    <span class="tile-sub">Excel, वॉइस स्टॉक, अलर्ट</span>
+                </button>
+                <button class="menu-tile" onclick="openSection('billingView')">
+                    <span class="tile-icon">🧾</span>
+                    <span class="tile-title">बिलिंग</span>
+                    <span class="tile-sub">माल पैक, रेट, डिस्काउंट</span>
+                </button>
+                <button class="menu-tile" id="staffTileBtn" onclick="openSection('staffView')">
+                    <span class="tile-icon">👥</span>
+                    <span class="tile-title">स्टाफ</span>
+                    <span class="tile-sub">ID बनाएं / ब्लॉक करें</span>
+                </button>
+            </div>
+
+            <!-- SHOP & COLUMN SETUP -->
+            <div class="setup-banner" onclick="openSection('setupView')">
+                <div>
+                    <b>⚙️ दुकान, कॉलम और यूनिट सेटअप</b>
+                    <span id="setupSummaryText">Auto Parts / Kirana / Oil — कस्टम कॉलम सेट करें</span>
+                </div>
+                <span style="font-size: 20px; color: #065f46;">→</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. STAFF CONTROL VIEW -->
+    <div id="staffView" class="hidden">
+        <div class="sub-header">
+            <button class="back-btn" onclick="openSection('hubView')">←</button>
+            <div>
+                <div style="font-weight: 700; font-size: 16px;">स्टाफ कंट्रोल पैनल</div>
+                <div style="font-size: 11px; color: #cbd5e1;">नया स्टाफ जोड़ें या ब्लॉक करें</div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="panel-card">
+                <label>नया स्टाफ जोड़ें</label>
+                <input type="text" id="newStaffName" placeholder="स्टाफ का नाम (जैसे: राहुल)">
+                <input type="text" id="newStaffId" placeholder="User ID (जैसे: staff2)">
+                <input type="text" id="newStaffPin" placeholder="PIN (जैसे: 2222)">
+                <button class="btn btn-primary" onclick="addStaff()">+ स्टाफ ID बनाएं</button>
+            </div>
+
+            <div class="panel-card">
+                <h4 style="margin: 0 0 8px;">मौजूदा स्टाफ लिस्ट</h4>
+                <div id="staffListContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. SHOP, COLUMN & UNIT SETUP VIEW -->
+    <div id="setupView" class="hidden">
+        <div class="sub-header">
+            <button class="back-btn" onclick="openSection('hubView')">←</button>
+            <div>
+                <div style="font-weight: 700; font-size: 16px;">दुकान, कॉलम & यूनिट सेटअप</div>
+                <div style="font-size: 11px; color: #cbd5e1;">हर दुकान के हिसाब से कस्टमाइज़ करें</div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="panel-card">
+                <label>दुकान का नाम (Shop Name)</label>
+                <input type="text" id="shopNameInput" placeholder="जैसे: शाहदरा ऑटो पार्ट्स / अंसारी ट्रेडर्स">
+
+                <label>दुकान का प्रकार (Shop Type)</label>
+                <select id="shopTypeSelect">
+                    <option value="auto">ऑटो पार्ट्स / गैराज (piece, set, pair, box)</option>
+                    <option value="kirana">किराना / जनरल स्टोर (kg, gm, packet, pouch)</option>
+                    <option value="oil">ऑयल / लुब्रिकेंट (litre, ml, bucket, drum)</option>
+                    <option value="custom">अन्य / मिक्स दुकान (Custom Units)</option>
+                </select>
+
+                <label>डिफ़ॉल्ट यूनिट (Default Unit)</label>
+                <input type="text" id="defaultUnitInput" placeholder="जैसे: piece, kg, litre">
+
+                <label>लो-स्टॉक अलर्ट सीमा (Low Stock Limit)</label>
+                <input type="number" id="lowStockLimitInput" min="1" value="5">
+            </div>
+
+            <div class="panel-card">
+                <label style="margin-bottom: 10px;">खाते और बिल में कौन से कॉलम दिखें?</label>
+                <div class="col-toggle-grid">
+                    <label class="col-check"><input type="checkbox" id="colDate" checked> तारीख (Date)</label>
+                    <label class="col-check"><input type="checkbox" id="colQtyUnit" checked> Qty + Unit</label>
+                    <label class="col-check"><input type="checkbox" id="colRate" checked> रेट (Rate ₹)</label>
+                    <label class="col-check"><input type="checkbox" id="colDiscount" checked> डिस्काउंट</label>
+                    <label class="col-check"><input type="checkbox" id="colLeft" checked> Left / बाकी पीस</label>
+                    <label class="col-check"><input type="checkbox" id="colAmount" checked> अमाउंट (Total)</label>
+                </div>
+                <button class="btn btn-primary" onclick="saveShopSetup()">सेटिंग सेव करें ✓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. PLACEHOLDERS FOR STEP 2 & STEP 3 -->
+    <div id="accountView" class="hidden">
+        <div class="sub-header">
+            <button class="back-btn" onclick="openSection('hubView')">←</button>
+            <div><div style="font-weight: 700; font-size: 16px;">खाता / अकाउंट (Khata)</div></div>
+        </div>
+        <div class="content">
+            <div class="placeholder-box">
+                <div style="font-size: 36px; margin-bottom: 8px;">📒</div>
+                <b>Step 2 में यहाँ पूरा Khatabook जुड़ेगा</b><br>
+                बॉस द्वारा पार्टी जोड़ना (जैसे <i>Shahrukh Honda Gadarwara</i>), ऊपर हेडिंग, नीचे तारीख के साथ रजिस्टर हिस्ट्री, <b>Jama/Udhaar</b> और <b>Left Piece</b>।
+            </div>
+        </div>
+    </div>
+
+    <div id="stockView" class="hidden">
+        <div class="sub-header">
+            <button class="back-btn" onclick="openSection('hubView')">←</button>
+            <div><div style="font-weight: 700; font-size: 16px;">स्टॉक मैनेजमेंट</div></div>
+        </div>
+        <div class="content">
+            <div class="placeholder-box">
+                <div style="font-size: 36px; margin-bottom: 8px;">📦</div>
+                <b>Step 3 में यहाँ स्मार्ट स्टॉक जुड़ेगा</b><br>
+                Excel अपलोड, बोलकर नया स्टॉक जोड़ना और Low Stock अलर्ट।
+            </div>
+        </div>
+    </div>
+
+    <div id="billingView" class="hidden">
+        <div class="sub-header">
+            <button class="back-btn" onclick="openSection('hubView')">←</button>
+            <div><div style="font-weight: 700; font-size: 16px;">वॉइस बिलिंग & पैकिंग</div></div>
+        </div>
+        <div class="content">
+            <div class="placeholder-box">
+                <div style="font-size: 36px; margin-bottom: 8px;">🧾</div>
+                <b>Step 3 में यहाँ स्मार्ट वॉइस बिलिंग जुड़ेगी</b><br>
+                बोलकर <i>"5 piece brake shoe"</i> या <i>"10 litre oil"</i> सीधे यूनिट के साथ एंट्री।
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const defaultUsers = [
+        { id: 'boss', pin: '1234', name: 'मालिक जी', role: 'boss', blocked: false },
+        { id: 'staff1', pin: '1111', name: 'स्टाफ 1', role: 'staff', blocked: false }
+    ];
+
+    const defaultSetup = {
+        shopName: 'मेरी दुकान',
+        shopType: 'auto',
+        defaultUnit: 'piece',
+        lowStockLimit: 5,
+        columns: { date: true, qtyUnit: true, rate: true, discount: true, left: true, amount: true }
+    };
+
+    let usersDB = JSON.parse(localStorage.getItem('dukaanUsersDB')) || defaultUsers;
+    let activeUser = JSON.parse(localStorage.getItem('dukaanActiveUser')) || null;
+    let shopSetup = JSON.parse(localStorage.getItem('dukaanShopSetup')) || defaultSetup;
+
+    const allViews = ['loginView', 'blockedView', 'hubView', 'staffView', 'setupView', 'accountView', 'stockView', 'billingView'];
+
+    function showOnly(viewId) {
+        allViews.forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    function openSection(viewId) {
+        if (viewId === 'staffView') renderStaffList();
+        if (viewId === 'setupView') loadSetupForm();
+        if (viewId === 'hubView') refreshHubUI();
+        showOnly(viewId);
+    }
+
+    function doLogin() {
+        const uid = document.getElementById('loginId').value.trim().toLowerCase();
+        const pin = document.getElementById('loginPin').value.trim();
+        usersDB = JSON.parse(localStorage.getItem('dukaanUsersDB')) || defaultUsers;
+
+        const user = usersDB.find(u => u.id.toLowerCase() === uid && u.pin === pin);
+        if (!user) {
+            document.getElementById('loginErr').innerText = '❌ गलत User ID या PIN';
+            return;
+        }
+        if (user.blocked) {
+            showOnly('blockedView');
+            return;
+        }
+
+        document.getElementById('loginErr').innerText = '';
+        activeUser = user;
+        localStorage.setItem('dukaanActiveUser', JSON.stringify(user));
+        refreshHubUI();
+        showOnly('hubView');
+    }
+
+    function doLogout() {
+        activeUser = null;
+        localStorage.removeItem('dukaanActiveUser');
+        document.getElementById('loginId').value = '';
+        document.getElementById('loginPin').value = '';
+        showOnly('loginView');
+    }
+
+    function refreshHubUI() {
+        if (!activeUser) return showOnly('loginView');
+        const fresh = usersDB.find(u => u.id === activeUser.id);
+        if (!fresh || fresh.blocked) return showOnly(fresh && fresh.blocked ? 'blockedView' : 'loginView');
+
+        document.getElementById('hubGreeting').innerText = fresh.role === 'boss'
+            ? `नमस्ते, ${fresh.name} 👋`
+            : `नमस्ते, ${fresh.name}`;
+        document.getElementById('hubShopSubtitle').innerText = `${shopSetup.shopName} • ${fresh.role === 'boss' ? 'मालिक का कंट्रोल पैनल' : 'स्टाफ पैनल'}`;
+
+        const staffCount = usersDB.filter(u => u.role === 'staff').length;
+        document.getElementById('kpiStaff').innerText = staffCount;
+        document.getElementById('setupSummaryText').innerText = `डिफ़ॉल्ट यूनिट: ${shopSetup.defaultUnit} • लो-स्टॉक अलर्ट: ${shopSetup.lowStockLimit}`;
+
+        // Staff panel sirf boss ko dikhe
+        document.getElementById('staffTileBtn').classList.toggle('hidden', fresh.role !== 'boss');
+    }
+
+    function addStaff() {
+        const name = document.getElementById('newStaffName').value.trim();
+        const id = document.getElementById('newStaffId').value.trim().toLowerCase();
+        const pin = document.getElementById('newStaffPin').value.trim();
+        if (!name || !id || !pin) return alert('नाम, ID और PIN तीनों भरें!');
+        if (usersDB.some(u => u.id === id)) return alert('यह User ID पहले से मौजूद है!');
+
+        usersDB.push({ id, pin, name, role: 'staff', blocked: false });
+        localStorage.setItem('dukaanUsersDB', JSON.stringify(usersDB));
+        document.getElementById('newStaffName').value = '';
+        document.getElementById('newStaffId').value = '';
+        document.getElementById('newStaffPin').value = '';
+        renderStaffList();
+    }
+
+    function toggleStaffBlock(id) {
+        const u = usersDB.find(x => x.id === id);
+        if (!u) return;
+        u.blocked = !u.blocked;
+        localStorage.setItem('dukaanUsersDB', JSON.stringify(usersDB));
+        renderStaffList();
+    }
+
+    function renderStaffList() {
+        const box = document.getElementById('staffListContainer');
+        const staffOnly = usersDB.filter(u => u.role === 'staff');
+        if (staffOnly.length === 0) {
+            box.innerHTML = `<div style="color:#64748b; font-size:13px;">अभी कोई स्टाफ नहीं जुड़ा है।</div>`;
+            return;
+        }
+        box.innerHTML = staffOnly.map(u => `
+            <div class="list-item">
+                <div>
+                    <b>${u.name}</b> <span class="${u.blocked ? 'tag-blocked' : 'tag-active'}">${u.blocked ? 'ब्लॉक' : 'सक्रिय'}</span><br>
+                    <small style="color:#64748b;">ID: ${u.id} | PIN: ${u.pin}</small>
+                </div>
+                <button class="btn ${u.blocked ? 'btn-primary' : 'btn-warning'}" style="width:auto; padding:7px 12px; font-size:12px;" onclick="toggleStaffBlock('${u.id}')">
+                    ${u.blocked ? 'Unblock' : 'Block'}
+                </button>
+            </div>
+        `).join('');
+    }
+
+    function loadSetupForm() {
+        document.getElementById('shopNameInput').value = shopSetup.shopName || '';
+        document.getElementById('shopTypeSelect').value = shopSetup.shopType || 'auto';
+        document.getElementById('defaultUnitInput').value = shopSetup.defaultUnit || 'piece';
+        document.getElementById('lowStockLimitInput').value = shopSetup.lowStockLimit || 5;
+        document.getElementById('colDate').checked = shopSetup.columns.date;
+        document.getElementById('colQtyUnit').checked = shopSetup.columns.qtyUnit;
+        document.getElementById('colRate').checked = shopSetup.columns.rate;
+        document.getElementById('colDiscount').checked = shopSetup.columns.discount;
+        document.getElementById('colLeft').checked = shopSetup.columns.left;
+        document.getElementById('colAmount').checked = shopSetup.columns.amount;
+    }
+
+    function saveShopSetup() {
+        shopSetup = {
+            shopName: document.getElementById('shopNameInput').value.trim() || 'मेरी दुकान',
+            shopType: document.getElementById('shopTypeSelect').value,
+            defaultUnit: document.getElementById('defaultUnitInput').value.trim() || 'piece',
+            lowStockLimit: parseInt(document.getElementById('lowStockLimitInput').value) || 5,
+            columns: {
+                date: document.getElementById('colDate').checked,
+                qtyUnit: document.getElementById('colQtyUnit').checked,
+                rate: document.getElementById('colRate').checked,
+                discount: document.getElementById('colDiscount').checked,
+                left: document.getElementById('colLeft').checked,
+                amount: document.getElementById('colAmount').checked
+            }
+        };
+        localStorage.setItem('dukaanShopSetup', JSON.stringify(shopSetup));
+        alert('सेटअप सेव हो गया!');
+        openSection('hubView');
+    }
+
+    // Auto start check
+    window.onload = function() {
+        if (activeUser) {
+            refreshHubUI();
+            showOnly('hubView');
+        } else {
+            showOnly('loginView');
+        }
+    };
+</script>
+
+</body>
+</html>
