@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dukaan Smart AI — प्रो वर्ज़न</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --ink: #13221c;
+      --muted: #5d6e66;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --border: #dce4e0;
+      --soft: #eef5f2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 12px 104px;
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0f2922;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .brand-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .brand-sub { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-green { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: var(--soft); color: var(--ink); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 18px; font-weight: 700; margin-top: 3px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .party-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .party-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .party-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Zero side-slide vertical register rows */
+    .ledger-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .date-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+    .entry-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+    .entry-card.jama {
+      border-left-color: var(--accent);
+      background: #f5fcf7;
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .entry-title { font-size: 14px; font-weight: 700; word-break: break-word; }
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary-dark);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .entry-amt { font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .tick-green { color: var(--accent); font-weight: 900; margin-left: 4px; }
+    .entry-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .entry-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .split-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #e8f7ed;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .split-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Floating Red Push-to-Hold Mic Button */
+    .floating-mic {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: var(--danger);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.42);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .floating-mic.listening {
+      transform: scale(1.08);
+      background: #991b1b;
+      box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.22);
+    }
+    .voice-banner {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="sticky-header">
+      <div>
+        <div class="brand-title">DUKAAN SMART AI <span style="font-size:12px;font-weight:500;">• प्रो वर्ज़न</span></div>
+        <div class="brand-sub" id="sessionInfo">लॉगिन नहीं है</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="sync-pill" id="syncStatus">⚪ Local Only</span>
+        <button class="btn btn-ghost btn-sm" onclick="exportBackupJSON()">Backup JSON</button>
+        <button class="btn btn-danger btn-sm hidden" id="logoutBtn" onclick="logoutUser()">लॉगआउट</button>
+      </div>
+    </header>
+
+    <!-- Login Box -->
+    <section class="card" id="loginCard">
+      <h2 style="margin:0 0 8px;font-size:18px;">लॉगिन (Boss Laptop / Staff Phone)</h2>
+      <div class="grid-3">
+        <div>
+          <label>Shop ID</label>
+          <input id="loginShopId" value="dukaan-gadarwara" />
+        </div>
+        <div>
+          <label>User ID (boss / staff1)</label>
+          <input id="loginUserId" placeholder="boss या staff1" />
+        </div>
+        <div>
+          <label>PIN / Password</label>
+          <input id="loginPin" type="password" placeholder="1234" />
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="loginUser()">लॉगिन करें</button>
+        <button class="btn btn-ghost" onclick="quickBossFill()">Boss Demo (1234)</button>
+      </div>
+    </section>
+
+    <!-- Main App -->
+    <main id="mainApp" class="hidden">
+      <!-- Navigation Tabs -->
+      <div class="card" style="padding:10px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="tabKhataBtn" onclick="switchTab('khata')">📒 खाता / रजिस्टर</button>
+          <button class="btn btn-ghost btn-sm" id="tabStaffBtn" onclick="switchTab('staff')">👥 स्टाफ कंट्रोल</button>
+          <button class="btn btn-ghost btn-sm" id="tabCloudBtn" onclick="switchTab('cloud')">☁️ Firebase Sync</button>
+        </div>
+        <div class="voice-banner" id="voiceStatus">
+          🎙️ Red button dabaye rakhein: "Shahrukh Honda ki entry karo", "10 piece brake shoe rate 140 brand Hero", "discount 5%", ya "50000 jama 20000 cash 30000 upi"
+        </div>
+      </div>
+
+      <!-- KHATA / REGISTER TAB -->
+      <section id="khataTab">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>पार्टी / ग्राहक चुनें</strong>
+            <div style="display:flex;gap:6px;">
+              <input id="newPartyName" placeholder="नया खाता नाम" style="width:190px;" />
+              <button class="btn btn-primary btn-sm" onclick="addParty()">+ जोड़ें</button>
+            </div>
+          </div>
+          <div class="party-chip-row" id="partyChips"></div>
+        </div>
+
+        <!-- Party Summary KPIs -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h2 style="margin:0;font-size:18px;" id="activePartyTitle">Shahrukh Honda Gadarwara</h2>
+            <span style="font-size:12px;color:var(--muted);">क्रम: ऊपर से नीचे (रजिस्टर)</span>
+          </div>
+          <div class="grid-4" style="margin-top:10px;">
+            <div class="kpi">
+              <div class="kpi-label">Grand Total (माल)</div>
+              <div class="kpi-val" id="kpiTotalMaal">₹0</div>
+              <div class="kpi-sub" id="kpiDiscountSaved">Disc cut: ₹0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">कुल जमा ✓</div>
+              <div class="kpi-val" id="kpiTotalJama">₹0</div>
+              <div class="kpi-sub" id="kpiJamaSplit">Cash: ₹0 | UPI: ₹0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">बकाया (Balance)</div>
+              <div class="kpi-val" id="kpiBalance">₹0</div>
+              <div class="kpi-sub" id="kpiSplitPending">Split Pending: ₹0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Entries</div>
+              <div class="kpi-val" id="kpiCount">0</div>
+              <div class="kpi-sub">No side-slide</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entry Form (Maal / Discount / Jama Split) -->
+        <div class="card">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn btn-primary btn-sm" id="modeMaalBtn" onclick="setEntryMode('maal')">माल एंट्री</button>
+            <button class="btn btn-green btn-sm" id="modeJamaBtn" onclick="setEntryMode('jama')">जमा (Cash/UPI/Credit)</button>
+            <button class="btn btn-ghost btn-sm" onclick="focusDiscountBox()">Discount Entry</button>
+          </div>
+
+          <!-- Maal Inputs -->
+          <div id="maalForm">
+            <div class="grid-3">
+              <div>
+                <label>Date (DD/MM/YYYY)</label>
+                <input id="entryDate" />
+              </div>
+              <div>
+                <label>Item / Part Name</label>
+                <input id="entryItem" placeholder="जैसे: Brake Shoe, Oil Seal" />
+              </div>
+              <div>
+                <label>Company / Brand</label>
+                <input id="entryBrand" placeholder="जैसे: Hero, Gulf, Phoenix" />
+              </div>
+            </div>
+            <div class="grid-4" style="margin-top:8px;">
+              <div>
+                <label>Qty</label>
+                <input id="entryQty" type="number" step="any" value="1" />
+              </div>
+              <div>
+                <label>Unit</label>
+                <select id="entryUnit">
+                  <option value="piece">piece</option>
+                  <option value="liter">liter</option>
+                  <option value="box">box</option>
+                  <option value="set">set</option>
+                  <option value="kg">kg</option>
+                </select>
+              </div>
+              <div>
+                <label>Rate (₹)</label>
+                <input id="entryRate" type="number" step="any" placeholder="0" />
+              </div>
+              <div>
+                <label>Discount (%)</label>
+                <input id="entryDiscount" type="number" step="any" value="0" />
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="saveMaalEntry()">+ रजिस्टर में सेव करें</button>
+              <button class="btn btn-ghost" onclick="applyDiscountToTarget()">Discount अपडेट करें (Last/Selected)</button>
+            </div>
+          </div>
+
+          <!-- Jama Split Inputs -->
+          <div id="jamaForm" class="hidden">
+            <div class="grid-4">
+              <div>
+                <label>Date</label>
+                <input id="jamaDate" />
+              </div>
+              <div>
+                <label>Cash (₹)</label>
+                <input id="jamaCash" type="number" step="any" value="0" />
+              </div>
+              <div>
+                <label>UPI (₹)</label>
+                <input id="jamaUpi" type="number" step="any" value="0" />
+              </div>
+              <div>
+                <label>Credit / Note (₹)</label>
+                <input id="jamaCredit" type="number" step="any" value="0" />
+              </div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-green" onclick="saveJamaEntry()">✓ जमा सेव करें</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continuous Register History (Top-to-Bottom, Zero Side-Slide) -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>पूरी हिस्ट्री (ऊपर से नीचे)</strong>
+            <button class="btn btn-ghost btn-sm" onclick="cleanFakeMarkers()">Fake 'New Entry' साफ़ करें</button>
+          </div>
+          <div class="ledger-list" id="ledgerList"></div>
+        </div>
+      </section>
+
+      <!-- STAFF CONTROL TAB -->
+      <section id="staffTab" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">स्टाफ ID और Block/Unblock</h3>
+          <div class="grid-3">
+            <div>
+              <label>Staff ID</label>
+              <input id="staffIdInput" placeholder="staff1" />
+            </div>
+            <div>
+              <label>PIN</label>
+              <input id="staffPinInput" placeholder="1111" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button class="btn btn-primary" onclick="addOrUpdateStaff()">Save Staff</button>
+            </div>
+          </div>
+          <div id="staffList" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- FIREBASE CLOUD SYNC TAB -->
+      <section id="cloudTab" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Firebase Firestore Cloud Sync</h3>
+          <p style="font-size:13px;color:var(--muted);margin-top:0;">
+            नीचे अपना Firebase Config JSON paste करें (या code के <code>FIREBASE_CONFIG</code> में डालें) और Save & Connect दबाएं।
+          </p>
+          <textarea id="firebaseConfigInput" rows="7" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:10px;font-family:monospace;font-size:12px;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="connectFirebaseFromUI()">Save & Connect Firestore</button>
+            <button class="btn btn-ghost" onclick="pushLocalToCloud()">Local → Cloud Push</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Red Push-to-Hold Mic Button -->
+  <button class="floating-mic" id="floatingMic" title="Hold to speak">
+    <span>🎙️</span>
+    <span>HOLD</span>
+  </button>
+
+  <!-- Firebase Compat SDK (works smoothly in single-file HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // Replace with your Firebase Web config or paste in UI -> Firebase Sync tab
+    const FIREBASE_CONFIG = null;
+
+    const STORAGE_KEY = 'dukaan_smart_ai_v3';
+    const CLOUD_CFG_KEY = 'dukaan_firebase_cfg_v1';
+
+    function todayStr() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function defaultState() {
+      return {
+        shopId: 'dukaan-gadarwara',
+        session: null,
+        selectedPartyId: 'shahrukh-honda',
+        selectedEntryId: null,
+        staff: [
+          { id: 'boss', pin: '1234', role: 'boss', blocked: false },
+          { id: 'staff1', pin: '1111', role: 'staff', blocked: false }
+        ],
+        parties: [
+          {
+            id: 'shahrukh-honda',
+            name: 'Shahrukh Honda Gadarwara',
+            entries: [
+              { id: 'e1', kind: 'maal', date: '24/12/2026', item: 'Headlight Bulb', brand: 'Phoenix', qty: 50, unit: 'piece', rate: 150, discount: 20 },
+              { id: 'e2', kind: 'maal', date: '24/12/2026', item: 'Bearing 6301', brand: 'Delay', qty: 80, unit: 'piece', rate: 200, discount: 40 },
+              { id: 'e3', kind: 'maal', date: '26/12/2026', item: 'Shoker Oil Seal', brand: 'Local', qty: 50, unit: 'piece', rate: 70, discount: 20 },
+              { id: 'e4', kind: 'maal', date: '26/12/2026', item: 'Oil 1L', brand: 'Gulf', qty: 20, unit: 'liter', rate: 470, discount: 30 },
+              { id: 'e5', kind: 'jama', date: '26/12/2026', cash: 0, upi: 0, credit: 0, splitPending: true, note: '50000 jama (Cash/UPI split pending)' }
+            ]
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let db = null;
+    let unsubscribeSnapshot = null;
+
+    function sanitizeEntries(entries) {
+      if (!Array.isArray(entries)) return [];
+      return entries.filter(e => {
+        if (!e) return false;
+        if (e.kind === 'marker') return false;
+        const name = String(e.item || '').trim().toLowerCase();
+        if (name === 'new entry' || name === 'न्यू एंट्री') return false;
+        return true;
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = Object.assign(defaultState(), parsed);
+        base.parties = (base.parties || []).map(p => Object.assign({}, p, {
+          entries: sanitizeEntries(p.entries)
+        }));
+        return base;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function cleanFakeMarkers() {
+      state.parties.forEach(p => {
+        p.entries = sanitizeEntries(p.entries);
+      });
+      saveLocal();
+      pushLocalToCloud(true);
+      renderAll();
+      setVoiceStatus('✅ Purani fake "New Entry" lines saaf kar di gayi hain.');
+    }
+
+    function quickBossFill() {
+      document.getElementById('loginUserId').value = 'boss';
+      document.getElementById('loginPin').value = '1234';
+    }
+
+    function loginUser() {
+      const shopId = (document.getElementById('loginShopId').value || 'dukaan-gadarwara').trim();
+      const userId = (document.getElementById('loginUserId').value || '').trim().toLowerCase();
+      const pin = (document.getElementById('loginPin').value || '').trim();
+      state.shopId = shopId;
+
+      const member = state.staff.find(s => s.id.toLowerCase() === userId && String(s.pin) === pin);
+      if (!member) {
+        alert('Galat User ID ya PIN.');
+        return;
+      }
+      if (member.blocked) {
+        alert('Aapki ID Boss ne block kar di hai.');
+        return;
+      }
+      state.session = { id: member.id, role: member.role, shopId };
+      saveLocal();
+      renderAll();
+      initFirestoreSync();
+    }
+
+    function logoutUser() {
+      state.session = null;
+      saveLocal();
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('khataTab').classList.toggle('hidden', tab !== 'khata');
+      document.getElementById('staffTab').classList.toggle('hidden', tab !== 'staff');
+      document.getElementById('cloudTab').classList.toggle('hidden', tab !== 'cloud');
+    }
+
+    function setEntryMode(mode) {
+      document.getElementById('maalForm').classList.toggle('hidden', mode !== 'maal');
+      document.getElementById('jamaForm').classList.toggle('hidden', mode !== 'jama');
+    }
+
+    function focusDiscountBox() {
+      setEntryMode('maal');
+      const el = document.getElementById('entryDiscount');
+      el.focus();
+      el.select();
+    }
+
+    function currentParty() {
+      return state.parties.find(p => p.id === state.selectedPartyId) || state.parties[0];
+    }
+
+    function addParty() {
+      const name = (document.getElementById('newPartyName').value || '').trim();
+      if (!name) return;
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4);
+      state.parties.push({ id, name, entries: [] });
+      state.selectedPartyId = id;
+      document.getElementById('newPartyName').value = '';
+      saveLocal();
+      pushLocalToCloud(true);
+      renderAll();
+    }
+
+    function computeLine(e) {
+      const qty = Number(e.qty || 0);
+      const rate = Number(e.rate || 0);
+      const disc = Number(e.discount || 0);
+      const gross = qty * rate;
+      const discAmt = (gross * disc) / 100;
+      return { gross, discAmt, net: gross - discAmt };
+    }
+
+    function saveMaalEntry() {
+      if (!state.session) return alert('Pehle login karein.');
+      const party = currentParty();
+      const item = (document.getElementById('entryItem').value || '').trim();
+      if (!item) return alert('Item ka naam likhein.');
+      const entry = {
+        id: 'm-' + Date.now(),
+        kind: 'maal',
+        date: (document.getElementById('entryDate').value || todayStr()).trim(),
+        item,
+        brand: (document.getElementById('entryBrand').value || 'General').trim(),
+        qty: Number(document.getElementById('entryQty').value || 1),
+        unit: document.getElementById('entryUnit').value || 'piece',
+        rate: Number(document.getElementById('entryRate').value || 0),
+        discount: Number(document.getElementById('entryDiscount').value || 0)
+      };
+      party.entries.push(entry); // Top-to-bottom register order
+      state.selectedEntryId = entry.id;
+      document.getElementById('entryItem').value = '';
+      document.getElementById('entryRate').value = '';
+      document.getElementById('entryDiscount').value = '0';
+      saveLocal();
+      pushLocalToCloud(true);
+      renderAll();
+    }
+
+    function applyDiscountToTarget(overrideDisc = null, targetKeyword = '') {
+      const party = currentParty();
+      const maalEntries = party.entries.filter(e => e.kind === 'maal');
+      if (!maalEntries.length) return;
+      const discVal = overrideDisc !== null ? Number(overrideDisc) : Number(document.getElementById('entryDiscount').value || 0);
+      let target = null;
+      if (targetKeyword) {
+        const kw = targetKeyword.toLowerCase();
+        target = [...maalEntries].reverse().find(e =>
+          (e.item || '').toLowerCase().includes(kw) || (e.brand || '').toLowerCase().includes(kw)
+        );
+      }
+      if (!target && state.selectedEntryId) {
+        target = maalEntries.find(e => e.id === state.selectedEntryId);
+      }
+      if (!target) target = maalEntries[maalEntries.length - 1];
+      target.discount = discVal;
+      saveLocal();
+      pushLocalToCloud(true);
+      renderAll();
+      setVoiceStatus(`✅ ${target.item} (${target.brand}) par ${discVal}% discount update ho gaya.`);
+    }
+
+    function saveJamaEntry() {
+      if (!state.session) return alert('Pehle login karein.');
+      const party = currentParty();
+      const cash = Number(document.getElementById('jamaCash').value || 0);
+      const upi = Number(document.getElementById('jamaUpi').value || 0);
+      const credit = Number(document.getElementById('jamaCredit').value || 0);
+      const entry = {
+        id: 'j-' + Date.now(),
+        kind: 'jama',
+        date: (document.getElementById('jamaDate').value || todayStr()).trim(),
+        cash,
+        upi,
+        credit,
+        splitPending: (cash + upi + credit) === 0
+      };
+      party.entries.push(entry);
+      document.getElementById('jamaCash').value = '0';
+      document.getElementById('jamaUpi').value = '0';
+      document.getElementById('jamaCredit').value = '0';
+      saveLocal();
+      pushLocalToCloud(true);
+      renderAll();
+    }
+
+    function deleteEntry(entryId) {
+      const party = currentParty();
+      party.entries = party.entries.filter(e => e.id !== entryId);
+      saveLocal();
+      pushLocalToCloud(true);
+      renderAll();
+    }
+
+    function addOrUpdateStaff() {
+      if (!state.session || state.session.role !== 'boss') return alert('Sirf Boss staff manage kar sakta hai.');
+      const id = (document.getElementById('staffIdInput').value || '').trim().toLowerCase();
+      const pin = (document.getElementById('staffPinInput').value || '').trim();
+      if (!id || !pin) return;
+      const existing = state.staff.find(s => s.id === id);
+      if (existing) existing.pin = pin;
+      else state.staff.push({ id, pin, role: 'staff', blocked: false });
+      saveLocal();
+      pushLocalToCloud(true);
+      renderStaff();
+    }
+
+    function toggleStaffBlock(id) {
+      if (!state.session || state.session.role !== 'boss') return alert('Sirf Boss block/unblock kar sakta hai.');
+      const s = state.staff.find(x => x.id === id);
+      if (!s || s.role === 'boss') return;
+      s.blocked = !s.blocked;
+      saveLocal();
+      pushLocalToCloud(true);
+      renderStaff();
+    }
+
+    function renderStaff() {
+      const box = document.getElementById('staffList');
+      box.innerHTML = state.staff.map(s => `
+        <div class="entry-card" style="margin-bottom:8px;">
+          <div class="entry-top">
+            <div><strong>${s.id}</strong> <span class="brand-tag">${s.role}</span> • Status: ${s.blocked ? '🔴 Blocked' : '🟢 Active'}</div>
+            ${s.role !== 'boss' ? `<button class="btn btn-sm ${s.blocked ? 'btn-green' : 'btn-danger'}" onclick="toggleStaffBlock('${s.id}')">${s.blocked ? 'Unblock' : 'Block'}</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      const loggedIn = !!state.session;
+      document.getElementById('loginCard').classList.toggle('hidden', loggedIn);
+      document.getElementById('mainApp').classList.toggle('hidden', !loggedIn);
+      document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
+
+      if (loggedIn) {
+        document.getElementById('sessionInfo').textContent = `Shop: ${state.session.shopId} | User: ${state.session.id} (${state.session.role})`;
+      } else {
+        document.getElementById('sessionInfo').textContent = 'लॉगिन नहीं है';
+      }
+
+      document.getElementById('entryDate').value = document.getElementById('entryDate').value || todayStr();
+      document.getElementById('jamaDate').value = document.getElementById('jamaDate').value || todayStr();
+
+      // Party chips
+      const chips = document.getElementById('partyChips');
+      chips.innerHTML = state.parties.map(p => `
+        <button class="party-chip ${p.id === currentParty().id ? 'active' : ''}" onclick="selectParty('${p.id}')">${p.name}</button>
+      `).join('');
+
+      const party = currentParty();
+      document.getElementById('activePartyTitle').textContent = party.name;
+
+      const entries = sanitizeEntries(party.entries);
+      let totalMaal = 0, totalDisc = 0, totalJama = 0, totalCash = 0, totalUpi = 0, splitPendingAmt = 0;
+
+      entries.forEach(e => {
+        if (e.kind === 'maal') {
+          const c = computeLine(e);
+          totalMaal += c.net;
+          totalDisc += c.discAmt;
+        } else if (e.kind === 'jama') {
+          const cash = Number(e.cash || 0);
+          const upi = Number(e.upi || 0);
+          const credit = Number(e.credit || 0);
+          const sum = cash + upi + credit;
+          totalCash += cash;
+          totalUpi += upi;
+          totalJama += sum;
+          if (e.splitPending || sum === 0) splitPendingAmt += 1;
+        }
+      });
+
+      document.getElementById('kpiTotalMaal').textContent = '₹' + totalMaal.toLocaleString('en-IN');
+      document.getElementById('kpiDiscountSaved').textContent = 'Disc cut: ₹' + totalDisc.toLocaleString('en-IN');
+      document.getElementById('kpiTotalJama').textContent = '₹' + totalJama.toLocaleString('en-IN');
+      document.getElementById('kpiJamaSplit').textContent = `Cash: ₹${totalCash.toLocaleString('en-IN')} | UPI: ₹${totalUpi.toLocaleString('en-IN')}`;
+      document.getElementById('kpiBalance').textContent = '₹' + (totalMaal - totalJama).toLocaleString('en-IN');
+      document.getElementById('kpiSplitPending').textContent = splitPendingAmt ? `${splitPendingAmt} Jama split pending` : 'All splits clear';
+      document.getElementById('kpiCount').textContent = entries.length;
+
+      // Render top-to-bottom grouped by date
+      const list = document.getElementById('ledgerList');
+      if (!entries.length) {
+        list.innerHTML = '<div style="color:var(--muted);font-size:13px;">अभी कोई एंट्री नहीं है।</div>';
+      } else {
+        let html = '';
+        let lastDate = '';
+        entries.forEach(e => {
+          if (e.date !== lastDate) {
+            lastDate = e.date;
+            html += `<div class="date-heading">📅 ${e.date}</div>`;
+          }
+          if (e.kind === 'maal') {
+            const c = computeLine(e);
+            const selected = e.id === state.selectedEntryId ? 'outline:2px solid var(--primary);' : '';
+            html += `
+              <div class="entry-card" style="${selected}" onclick="selectEntry('${e.id}')">
+                <div class="entry-top">
+                  <div class="entry-title">${e.item} <span class="brand-tag">${e.brand || 'General'}</span></div>
+                  <div class="entry-amt">₹${c.net.toLocaleString('en-IN')}</div>
+                </div>
+                <div class="entry-meta">
+                  <span>Qty: <strong>${e.qty} ${e.unit}</strong></span>
+                  <span>Rate: <strong>₹${e.rate}</strong></span>
+                  <span>Disc: <strong>${e.discount}%</strong></span>
+                </div>
+                <div class="entry-actions">
+                  <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteEntry('${e.id}')">✕ Delete</button>
+                </div>
+              </div>
+            `;
+          } else {
+            const cash = Number(e.cash || 0);
+            const upi = Number(e.upi || 0);
+            const credit = Number(e.credit || 0);
+            const sum = cash + upi + credit;
+            const splitText = (e.splitPending || sum === 0)
+              ? '<span class="split-badge split-warn">Cash / UPI split pending</span>'
+              : `<span class="split-badge">Cash: ₹${cash.toLocaleString('en-IN')} • UPI: ₹${upi.toLocaleString('en-IN')}${credit ? ' • Credit: ₹' + credit.toLocaleString('en-IN') : ''}</span>`;
+            html += `
+              <div class="entry-card jama">
+                <div class="entry-top">
+                  <div class="entry-title">जमा एंट्री <span class="tick-green">✓</span></div>
+                  <div class="entry-amt" style="color:var(--accent);">₹${sum.toLocaleString('en-IN')} <span class="tick-green">✓</span></div>
+                </div>
+                ${splitText}
+                <div class="entry-actions">
+                  <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteEntry('${e.id}')">✕ Delete</button>
+                </div>
+              </div>
+            `;
+          }
+        });
+        list.innerHTML = html;
+      }
+
+      renderStaff();
+    }
+
+    function selectParty(id) {
+      state.selectedPartyId = id;
+      state.selectedEntryId = null;
+      saveLocal();
+      renderAll();
+    }
+
+    function selectEntry(id) {
+      state.selectedEntryId = id;
+      renderAll();
+    }
+
+    function setVoiceStatus(msg) {
+      document.getElementById('voiceStatus').textContent = msg;
+    }
+
+    // Voice Command Handling (Push-to-Hold Red Button)
+    function handleVoiceTranscript(spoken) {
+      const raw = (spoken || '').trim();
+      const low = raw.toLowerCase();
+      setVoiceStatus('🎙️ सुना गया: "' + raw + '"');
+
+      if (!raw || low === 'new entry' || raw === 'न्यू एंट्री') {
+        setVoiceStatus('📅 New Entry ready (item/brand/rate ya jama boliye).');
+        return;
+      }
+
+      // Open party khata by voice
+      const matchedParty = state.parties.find(p => {
+        const firstWord = p.name.toLowerCase().split(' ')[0];
+        return low.includes(firstWord) || low.includes(p.name.toLowerCase());
+      });
+      if (matchedParty && (low.includes('khata') || low.includes('entry') || low.includes('kholo') || low.includes('खाता'))) {
+        state.selectedPartyId = matchedParty.id;
+        saveLocal();
+        renderAll();
+        setVoiceStatus(`📒 ${matchedParty.name} ka khata khul gaya.`);
+        if (!/(\d+\s*(piece|liter|box|set|kg|jama|discount|%))/i.test(low)) return;
+      }
+
+      // Discount voice command
+      const discMatch = low.match(/discount[^0-9]*(\d+(?:\.\d+)?)/) || low.match(/(\d+(?:\.\d+)?)\s*%/);
+      if (low.includes('discount') && discMatch) {
+        const kw = low.replace(/discount.*$/i, '').replace(/ki entry karo/i, '').trim();
+        applyDiscountToTarget(Number(discMatch[1]), kw);
+        return;
+      }
+
+      // Jama split voice command
+      if (low.includes('jama') || low.includes('जमा')) {
+        const cashM = low.match(/(\d+)\s*cash/);
+        const upiM = low.match(/(\d+)\s*upi/);
+        const totalM = low.match(/(\d+)\s*(jama|जमा)/);
+        const cash = cashM ? Number(cashM[1]) : 0;
+        const upi = upiM ? Number(upiM[1]) : 0;
+        const party = currentParty();
+        party.entries.push({
+          id: 'j-' + Date.now(),
+          kind: 'jama',
+          date: todayStr(),
+          cash,
+          upi,
+          credit: 0,
+          splitPending: (cash + upi) === 0 && !totalM
+        });
+        saveLocal();
+        pushLocalToCloud(true);
+        renderAll();
+        return;
+      }
+
+      // Maal voice entry
+      const qtyM = low.match(/(\d+(?:\.\d+)?)\s*(piece|liter|box|set|kg)/);
+      const rateM = low.match(/rate\s*(\d+(?:\.\d+)?)/);
+      const brandM = low.match(/(?:brand|company)\s+([a-z0-9]+)/);
+      const itemText = raw
+        .replace(/new entry/ig, '')
+        .replace(/(\d+(?:\.\d+)?)\s*(piece|liter|box|set|kg)/ig, '')
+        .replace(/rate\s*\d+(?:\.\d+)?/ig, '')
+        .replace(/(?:brand|company)\s+[a-z0-9]+/ig, '')
+        .trim() || 'Voice Item';
+
+      const party = currentParty();
+      party.entries.push({
+        id: 'm-' + Date.now(),
+        kind: 'maal',
+        date: todayStr(),
+        item: itemText,
+        brand: brandM ? brandM[1] : 'General',
+        qty: qtyM ? Number(qtyM[1]) : 1,
+        unit: qtyM ? qtyM[2] : 'piece',
+        rate: rateM ? Number(rateM[1]) : 0,
+        discount: discMatch ? Number(discMatch[1]) : 0
+      });
+      saveLocal();
+      pushLocalToCloud(true);
+      renderAll();
+    }
+
+    (function bindHoldMic() {
+      const btn = document.getElementById('floatingMic');
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let rec = null;
+      let holding = false;
+
+      const startHold = (e) => {
+        e.preventDefault();
+        if (holding) return;
+        holding = true;
+        btn.classList.add('listening');
+        if (!SR) {
+          setVoiceStatus('⚠️ Is browser mein SpeechRecognition supported nahi hai.');
+          return;
+        }
+        rec = new SR();
+        rec.lang = 'hi-IN';
+        rec.interimResults = false;
+        rec.onresult = (ev) => {
+          const text = ev.results[0][0].transcript;
+          handleVoiceTranscript(text);
+        };
+        rec.onerror = (ev) => setVoiceStatus('⚠️ Mic error: ' + ev.error);
+        rec.onend = () => {
+          holding = false;
+          btn.classList.remove('listening');
+        };
+        rec.start();
+      };
+
+      const endHold = (e) => {
+        e.preventDefault();
+        if (rec && holding) {
+          try { rec.stop(); } catch (_) {}
+        }
+        holding = false;
+        btn.classList.remove('listening');
+      };
+
+      btn.addEventListener('pointerdown', startHold);
+      window.addEventListener('pointerup', endHold);
+      window.addEventListener('pointercancel', endHold);
+    })();
+
+    // Firebase Firestore Sync
+    function getFirebaseConfig() {
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) return FIREBASE_CONFIG;
+      try {
+        const saved = localStorage.getItem(CLOUD_CFG_KEY);
+        return saved ? JSON.parse(saved) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function connectFirebaseFromUI() {
+      const txt = document.getElementById('firebaseConfigInput').value.trim();
+      try {
+        const cfg = JSON.parse(txt);
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
+        initFirestoreSync(cfg);
+        alert('Firebase Firestore connected!');
+      } catch (e) {
+        alert('Valid JSON config paste karein.');
+      }
+    }
+
+    function initFirestoreSync(overrideCfg = null) {
+      const cfg = overrideCfg || getFirebaseConfig();
+      if (!cfg || !window.firebase) {
+        document.getElementById('syncStatus').textContent = '⚪ Local Only';
+        return;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        db = firebase.firestore();
+        const shopId = state.shopId || 'dukaan-gadarwara';
+        const docRef = db.collection('shops').doc(shopId);
+
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        unsubscribeSnapshot = docRef.onSnapshot((snap) => {
+          document.getElementById('syncStatus').textContent = '🟢 Cloud Live';
+          if (!snap.exists) return;
+          const data = snap.data();
+          if (data.parties) {
+            state.parties = data.parties.map(p => Object.assign({}, p, { entries: sanitizeEntries(p.entries) }));
+          }
+          if (data.staff) {
+            state.staff = data.staff;
+            if (state.session) {
+              const me = state.staff.find(s => s.id === state.session.id);
+              if (me && me.blocked) {
+                alert('Boss ne aapki ID block kar di hai.');
+                logoutUser();
+                return;
+              }
+            }
+          }
+          saveLocal();
+          renderAll();
+        }, () => {
+          document.getElementById('syncStatus').textContent = '🟡 Sync Error';
+        });
+      } catch (e) {
+        document.getElementById('syncStatus').textContent = '🟡 Config Check';
+      }
+    }
+
+    function pushLocalToCloud(silent = false) {
+      if (!db || !state.session) return;
+      const docRef = db.collection('shops').doc(state.shopId || 'dukaan-gadarwara');
+      docRef.set({
+        parties: state.parties,
+        staff: state.staff,
+        updatedAt: new Date().toISOString()
+      }, { merge: true }).then(() => {
+        if (!silent) alert('Cloud par sync ho gaya!');
+      }).catch(() => {});
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `dukaan-backup-${todayStr().replace(/\//g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Boot
+    const savedCfg = getFirebaseConfig();
+    if (savedCfg) {
+      document.getElementById('firebaseConfigInput').value = JSON.stringify(savedCfg, null, 2);
+      initFirestoreSync(savedCfg);
+    }
+    renderAll();
+  </script>
+</body>
+</html>
